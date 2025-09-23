@@ -5,10 +5,15 @@ import SensorListScreen from '../screens/SensorListScreen';
 import SensorDetailScreen from '../screens/SensorDetailScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 
+export type Sensor = {
+  id: string;
+  nome: string;
+};
+
 export type RootStackParamList = {
   Splash: undefined;
   Sensores: undefined;
-  Detalhe: { sensor: any };
+  Detalhe: { sensor: Sensor };
   Configuracoes: undefined;
 };
 
