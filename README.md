@@ -1,47 +1,57 @@
-# Desafio Digital Twin - Entrega 1
+# Desafio Digital Twin - Entrega 3
 
 ## 🎯 Objetivo
 
-Aplicativo React Native para exibir dados de sensores de um Digital Twin, com funcionalidades de navegação entre telas, visualização de detalhes e configuração de conexão.
+Aplicativo React Native para exibir e registrar dados de sensores de um Digital Twin, com integração real com backend, gráfico dinâmico e entrada de dados.
 
 ---
 
 ## 🚀 Funcionalidades
 
-- **Tela de Splash:** Apresenta o nome do desafio com botões para "Começar" e "Configurações".
-- **Lista de Sensores:** Exibe uma lista com nome, valor atual e status de cada sensor (OK / Alerta).
-- **Detalhe do Sensor:** Exibe o histórico simulado do sensor e um botão para atualizar os dados.
-- **Tela de Configurações:** Permite inserir a URL da API para futura integração com o backend.
+- **Tela de Splash:** Tela inicial com botões para navegar.
+- **Lista de Sensores:** Consome dados reais do backend (GET /api/readings).
+- **Detalhe do Sensor:**
+  - Gráfico de histórico usando Victory.
+  - Mostra o último valor do sensor.
+  - Permite registrar nova leitura (POST /api/readings).
+- **Tela de Configurações:** Permite alterar dinamicamente a URL da API (usando AsyncStorage).
 
 ---
 
-## 🛠️ Tecnologias utilizadas
+## 🔗 Integração com Backend
 
-- [React Native](https://reactnative.dev/)
-- [Expo CLI](https://docs.expo.dev/)
-- [React Navigation](https://reactnavigation.org/)
+- **GET /api/readings**: busca as leituras e agrupa por sensor.
+- **POST /api/readings**: permite adicionar novas leituras via app.
+- A URL da API é configurável pelo usuário na tela de configurações.
+
+---
+
+## 📊 Tecnologias utilizadas
+
+- React Native (com Expo)
 - TypeScript
-- JSON (mock de dados)
+- Axios
+- React Navigation
+- Victory Native (gráficos)
+- AsyncStorage
 
 ---
 
 ## 📦 Estrutura de Pastas
 
-desafio-dt/
-├── mock/
-│ └── sensors.json
-├── src/
-│ ├── navigation/
-│ │ └── StackNavigator.tsx
-│ └── screens/
-│ ├── SplashScreen.tsx
-│ ├── SensorListScreen.tsx
-│ ├── SensorDetailScreen.tsx
-│ └── SettingsScreen.tsx
+```
+src/
+├── navigation/
+│   └── StackNavigator.tsx
+├── screens/
+│   ├── SplashScreen.tsx
+│   ├── SensorListScreen.tsx
+│   ├── SensorDetailScreen.tsx
+│   └── SettingsScreen.tsx
+├── services/
+│   └── api.ts
 ├── App.tsx
-├── package.json
-├── tsconfig.json
-├── README.md
+```
 
 ---
 
@@ -50,37 +60,23 @@ desafio-dt/
 1. Clone o repositório:
 
 ```bash
-git clone https://github.com/EnzoAcciari/Sprint1-desafio-dt.git
-cd desafio-dt
+git clone https://github.com/EnzoAcciari/entrega-3-frontend.git
+cd entrega-3-frontend
+```
 
 2. Instale as dependências:
 
+```bash
 npm install
-
-3. Inicie o projeto:
-
-npx expo start
-
-4. Acesso ao app:
-
-Escaneie o QR Code com o app Expo Go
-
-Ou rode em emulador Android/iOS
-
-Ou pressione w para rodar no navegador
-
 ```
----
 
-## 🧪 Mock de dados
+3. Inicie o app com Expo:
 
-Os sensores estão definidos em `mock/sensors.json`, contendo:
+```bash
+npx expo start
+```
 
-- `id`
-- `nome`
-- `valor`
-- `status` (`"OK"` ou `"Alerta"`)
-- `historico` (**array de valores simulados**)
+4. Abra o app em um emulador ou no celular com **Expo Go**
 
 ---
 
@@ -91,9 +87,10 @@ Os sensores estão definidos em `mock/sensors.json`, contendo:
 - **Júlio Antunes de Lima** — RM551788  
 - **Matheus Macedo de Sá** — RM552133
 
-## ✅ Observações
+---
 
-Os dados utilizados são mockados e não há integração real com backend nesta entrega.
+## 📝 Observações
 
-A tela de configurações permite definir uma URL como preparação para entregas futuras.
-
+- A aplicação está totalmente integrada ao backend desenvolvido em Java Spring Boot.
+- A URL da API pode ser personalizada pelo usuário via tela de configurações.
+- Os dados são persistidos no banco de dados H2 em modo file.
