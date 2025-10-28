@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList, StyleSheet } from 'react-native';
+import React, { useEffect, useState, useLayoutEffect } from 'react';
+import { View, Text, TouchableOpacity, FlatList, StyleSheet, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/StackNavigator';
-import { getApi } from '../services/api'; // 👈 usamos o getApi()
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getApi } from '../services/api';
 
+// Tipagem dos sensores
 type Sensor = {
   id: string;
   nome: string;
@@ -26,10 +28,29 @@ export default function SensorListScreen() {
   const [sensores, setSensores] = useState<Sensor[]>([]);
   const navigation = useNavigation<NavigationProp>();
 
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <TouchableOpacity onPress={handleLogout}>
+          <Text style={styles.logoutBotao}>Sair</Text>
+        </TouchableOpacity>
+      ),
+    });
+  }, [navigation]);
+
+  const handleLogout = async () => {
+    try {
+      await AsyncStorage.removeItem('jwtToken');
+      navigation.reset({ index: 0, routes: [{ name: 'Login' }] });
+    } catch (error) {
+      Alert.alert('Erro', 'Não foi possível sair.');
+    }
+  };
+
   useEffect(() => {
     const carregarSensores = async () => {
       try {
-        const api = await getApi(); // 👈 instância atual da API
+        const api = await getApi();
         const response = await api.get<ReadingFromAPI[]>('/readings');
         const dados = response.data;
 
@@ -56,6 +77,7 @@ export default function SensorListScreen() {
         setSensores(Array.from(sensoresMap.values()));
       } catch (error) {
         console.error('Erro ao buscar sensores do backend:', error);
+        Alert.alert('Erro', 'Não foi possível buscar os sensores.');
       }
     };
 
@@ -104,4 +126,9 @@ const styles = StyleSheet.create({
   valor: { fontSize: 16 },
   ok: { fontSize: 16, color: 'green' },
   alerta: { fontSize: 16, color: 'red' },
+  logoutBotao: {
+    color: 'red',
+    marginRight: 12,
+    fontWeight: 'bold',
+  },
 });

@@ -1,84 +1,70 @@
-# Desafio Digital Twin - Entrega 3
+# Entrega 4 - Frontend (React Native)
 
-## 🎯 Objetivo
-
-Aplicativo React Native para exibir e registrar dados de sensores de um Digital Twin, com integração real com backend, gráfico dinâmico e entrada de dados.
+Aplicativo mobile para visualização e envio de leituras de sensores.
 
 ---
 
-## 🚀 Funcionalidades
+## 🔑 Funcionalidades
 
-- **Tela de Splash:** Tela inicial com botões para navegar.
-- **Lista de Sensores:** Consome dados reais do backend (GET /api/readings).
-- **Detalhe do Sensor:**
-  - Gráfico de histórico usando Victory.
-  - Mostra o último valor do sensor.
-  - Permite registrar nova leitura (POST /api/readings).
-- **Tela de Configurações:** Permite alterar dinamicamente a URL da API (usando AsyncStorage).
-
----
-
-## 🔗 Integração com Backend
-
-- **GET /api/readings**: busca as leituras e agrupa por sensor.
-- **POST /api/readings**: permite adicionar novas leituras via app.
-- A URL da API é configurável pelo usuário na tela de configurações.
+- Tela de Login com autenticação via JWT.
+- Armazenamento seguro do token no AsyncStorage.
+- Requisições autenticadas (com token JWT no cabeçalho).
+- Tela de Configurações para definir dinamicamente a URL da API.
+- Visualização de sensores, detalhe com gráfico e envio de leitura.
+- Integração completa com backend (Spring Boot).
 
 ---
 
-## 📊 Tecnologias utilizadas
+## 📱 Tecnologias
 
-- React Native (com Expo)
+- React Native (Expo)
 - TypeScript
 - Axios
-- React Navigation
 - Victory Native (gráficos)
 - AsyncStorage
 
 ---
 
-## 📦 Estrutura de Pastas
+## ▶️ Como executar
 
-```
-src/
-├── navigation/
-│   └── StackNavigator.tsx
-├── screens/
-│   ├── SplashScreen.tsx
-│   ├── SensorListScreen.tsx
-│   ├── SensorDetailScreen.tsx
-│   └── SettingsScreen.tsx
-├── services/
-│   └── api.ts
-├── App.tsx
-```
-
----
-
-## 🔧 Como rodar o projeto
-
-1. Clone o repositório:
-
-```bash
-git clone https://github.com/EnzoAcciari/entrega-3-frontend.git
-cd entrega-3-frontend
-```
-
-2. Instale as dependências:
+1. Instale as dependências:
 
 ```bash
 npm install
 ```
-
-3. Inicie o app com Expo:
+2. Inicie o projeto:
 
 ```bash
 npx expo start
 ```
+3. Configure a URL da API na tela de "Configurações", por exemplo:
 
-4. Abra o app em um emulador ou no celular com **Expo Go**
+http://192.168.0.24:8080/api
 
----
+
+## 🧪 Teste de login
+
+Use as credenciais:
+
+Usuário: admin
+Senha: 1234
+
+## ✅ Autenticação
+
+O token JWT é armazenado no AsyncStorage e enviado automaticamente nas requisições autenticadas.
+
+## ⚙️ Estrutura de pastas
+      📦src
+      ┣ 📂screens         # Telas do app (Login, Sensores, Detalhe, Configurações)
+      ┣ 📂services        # API com Axios + JWT
+      ┣ 📂navigation      # Navegação com React Navigation
+      ┣ 📂assets          # Imagens e recursos
+      ┗ App.tsx
+
+## 📸 Demonstração
+
+Tela de Login → Lista de Sensores → Detalhe com gráfico → Enviar leitura → Configurar URL da API.
+
 
 ## 👥 Integrantes do grupo
 
@@ -91,6 +77,7 @@ npx expo start
 
 ## 📝 Observações
 
-- A aplicação está totalmente integrada ao backend desenvolvido em Java Spring Boot.
-- A URL da API pode ser personalizada pelo usuário via tela de configurações.
-- Os dados são persistidos no banco de dados H2 em modo file.
+- O token JWT é enviado automaticamente via header Authorization: Bearer <token>.
+- A URL da API pode ser alterada a qualquer momento na tela de configurações.
+- O gráfico de leitura usa o VictoryChart com dados em tempo real.
+

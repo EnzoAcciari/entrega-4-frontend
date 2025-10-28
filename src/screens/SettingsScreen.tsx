@@ -4,10 +4,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function SettingsScreen() {
   const [url, setUrl] = useState('');
+  const [salvando, setSalvando] = useState(false);
 
-  const STORAGE_KEY = 'API_URL';
+  const STORAGE_KEY = '@url_api'; // 🔐 compatível com o api.ts
 
-  // Carregar a URL salva ao abrir a tela
+  // Carrega a URL salva ao abrir a tela
   useEffect(() => {
     const loadUrl = async () => {
       try {
@@ -23,19 +24,30 @@ export default function SettingsScreen() {
     loadUrl();
   }, []);
 
-  // Salvar a URL no AsyncStorage
+  // Salva a URL no AsyncStorage
   const salvarUrl = async () => {
+    if (!url || !url.startsWith('http')) {
+      Alert.alert('Erro', 'Informe uma URL válida (ex: http://192.168.0.24:8080/api)');
+      return;
+    }
+
     try {
+      setSalvando(true);
       await AsyncStorage.setItem(STORAGE_KEY, url);
-      Alert.alert('Sucesso', `A URL "${url}" foi salva com sucesso!`);
+      Alert.alert('Sucesso', `URL "${url}" salva com sucesso!`);
     } catch (error) {
-      Alert.alert('Erro', 'Não foi possível salvar a URL');
+      console.error('Erro ao salvar a URL:', error);
+      Alert.alert('Erro', 'Não foi possível salvar a URL.');
+    } finally {
+      setSalvando(false);
     }
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>Informe a URL da API:</Text>
+      <Text style={styles.titulo}>Configurações da API</Text>
+
+      <Text style={styles.label}>URL atual:</Text>
       <TextInput
         style={styles.input}
         placeholder="http://192.168.x.x:8080/api"
@@ -44,20 +56,27 @@ export default function SettingsScreen() {
         autoCapitalize="none"
         keyboardType="url"
       />
-      <Button title="Salvar" onPress={salvarUrl} />
+
+      <Button
+        title={salvando ? 'Salvando...' : 'Salvar'}
+        onPress={salvarUrl}
+        disabled={salvando}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, justifyContent: 'center' },
+  container: { flex: 1, padding: 16, justifyContent: 'center', backgroundColor: '#fff' },
+  titulo: { fontSize: 24, fontWeight: 'bold', marginBottom: 24, textAlign: 'center' },
   label: { fontSize: 16, marginBottom: 8 },
   input: {
-    height: 40,
+    height: 44,
     borderColor: '#ccc',
     borderWidth: 1,
-    borderRadius: 6,
-    paddingHorizontal: 8,
+    borderRadius: 8,
+    paddingHorizontal: 10,
     marginBottom: 16,
+    backgroundColor: '#f9f9f9',
   },
 });

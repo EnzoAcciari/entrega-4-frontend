@@ -5,10 +5,12 @@ import type { RootStackParamList } from '../navigation/StackNavigator';
 import { VictoryLine, VictoryChart, VictoryTheme, VictoryAxis } from 'victory';
 import { getApi } from '../services/api';
 
+// Tipagem para a rota recebida
 type SensorDetailRouteProp = RouteProp<RootStackParamList, 'Detalhe'>;
 
+// Tipo para uma leitura
 type Reading = {
-  id?: number; 
+  id?: number;
   sensorId: string;
   readingValue: number;
   timestamp: string;
@@ -22,6 +24,7 @@ export default function SensorDetailScreen() {
   const [novoValor, setNovoValor] = useState<string>('');
   const [enviando, setEnviando] = useState<boolean>(false);
 
+  // Busca as leituras ao carregar
   useEffect(() => {
     const fetchReadings = async () => {
       try {
@@ -29,18 +32,16 @@ export default function SensorDetailScreen() {
         const response = await api.get<Reading[]>('/readings');
         const sensorReadings = response.data.filter(r => r.sensorId === sensor.id);
         setReadings(sensorReadings);
-      } catch (error) {
-        console.error('Erro ao buscar leituras:', error);
+      } catch (error: any) {
+        console.error('❌ Erro ao buscar leituras:', error?.response?.data || error.message || error);
+        Alert.alert('Erro', 'Não foi possível carregar as leituras.');
       }
     };
 
     fetchReadings();
   }, []);
 
-  const ultimoValor = readings.length > 0
-    ? readings[readings.length - 1].readingValue.toFixed(2)
-    : '--';
-
+  // Prepara dados para o gráfico
   const chartData = readings.map(reading => ({
     x: new Date(reading.timestamp),
     y: parseFloat(reading.readingValue.toFixed(2))
@@ -48,6 +49,11 @@ export default function SensorDetailScreen() {
 
   const chartWidth = Dimensions.get('window').width - 32;
 
+  const ultimoValor = readings.length > 0
+    ? readings[readings.length - 1].readingValue.toFixed(2)
+    : '--';
+
+  // Envia uma nova leitura para o backend
   const enviarLeitura = async () => {
     const valor = parseFloat(novoValor);
     if (isNaN(valor)) {
@@ -68,8 +74,8 @@ export default function SensorDetailScreen() {
       setNovoValor('');
       Alert.alert('Sucesso', 'Leitura enviada com sucesso!');
       setReadings(prev => [...prev, novaLeitura]);
-    } catch (error) {
-      console.error('Erro ao enviar leitura:', error);
+    } catch (error: any) {
+      console.error('❌ Erro ao enviar leitura:', error?.response?.data || error.message || error);
       Alert.alert('Erro', 'Não foi possível enviar a leitura.');
     } finally {
       setEnviando(false);
